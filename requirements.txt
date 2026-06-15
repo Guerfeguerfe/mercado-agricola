@@ -1,2 +1,2 @@
-otree
+otree==6.0.15
 psycopg2-binary
