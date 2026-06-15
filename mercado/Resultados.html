@@ -1,0 +1,113 @@
+{{ block title }}Resultados da Rodada{{ endblock }}
+
+{{ block content }}
+
+<h2>Resultados da Rodada</h2>
+
+<h3>Seu Resultado Individual</h3>
+
+<p><b>Papel:</b> {{ player.papel }}</p>
+
+<h4>Negociações Registradas</h4>
+
+<p>
+<b>Negociação 1:</b>
+{{ player.contraparte_1 }}
+|
+Quantidade: {{ player.quantidade_1 }}
+|
+Preço: {{ player.preco_1 }}
+</p>
+
+<p>
+<b>Negociação 2:</b>
+{{ player.contraparte_2 }}
+|
+Quantidade: {{ player.quantidade_2 }}
+|
+Preço: {{ player.preco_2 }}
+</p>
+
+<p>
+<b>Negociação 3:</b>
+{{ player.contraparte_3 }}
+|
+Quantidade: {{ player.quantidade_3 }}
+|
+Preço: {{ player.preco_3 }}
+</p>
+
+{{ if player.papel == 'Comprador' }}
+
+<p><b>Quantidade comprada:</b> {{ player.quantidade_negociada }}</p>
+<p><b>Preço médio pago:</b> {{ player.preco_unitario }}</p>
+<p><b>Gasto total:</b> {{ player.gasto }}</p>
+<p><b>Excedente do consumidor:</b> {{ player.excedente_consumidor }}</p>
+
+{{ else }}
+
+<p><b>Quantidade vendida:</b> {{ player.quantidade_negociada }}</p>
+<p><b>Preço médio recebido:</b> {{ player.preco_unitario }}</p>
+<p><b>Receita total:</b> {{ player.receita }}</p>
+<p><b>Custo total:</b> {{ player.custo_total }}</p>
+<p><b>Lucro:</b> {{ player.lucro }}</p>
+
+{{ endif }}
+
+<hr>
+
+<h3>Resultados do Mercado</h3>
+
+<p><b>Participantes previstos na sessão:</b> {{ total_previstos }}</p>
+
+<p><b>Participantes que registraram negociação:</b> {{ total_ativos }}</p>
+
+<p><b>Participantes sem registro de negociação:</b> {{ total_inativos }}</p>
+
+<p><b>Quantidade total registrada:</b> {{ quantidade_total }}</p>
+
+<p><b>Valor total registrado:</b> {{ valor_total }}</p>
+
+<p><b>Preço médio dos registros:</b> {{ preco_medio }}</p>
+
+<hr>
+
+<h3>Conferência Compradores × Vendedores</h3>
+
+<p><b>Compradores ativos:</b> {{ compradores_ativos }}</p>
+<p><b>Vendedores ativos:</b> {{ vendedores_ativos }}</p>
+
+<p><b>Quantidade comprada registrada:</b> {{ quantidade_comprada }}</p>
+<p><b>Quantidade vendida registrada:</b> {{ quantidade_vendida }}</p>
+
+<p><b>Valor comprado registrado:</b> {{ valor_comprado }}</p>
+<p><b>Valor vendido registrado:</b> {{ valor_vendido }}</p>
+
+<p><b>Preço médio dos compradores:</b> {{ preco_medio_compradores }}</p>
+<p><b>Preço médio dos vendedores:</b> {{ preco_medio_vendedores }}</p>
+
+<p><b>Diferença entre quantidade comprada e vendida:</b> {{ diferenca_quantidade }}</p>
+
+<hr>
+
+<h3>Conciliação das Negociações</h3>
+
+<p><b>Compras registradas:</b> {{ total_compras_registradas }}</p>
+<p><b>Vendas registradas:</b> {{ total_vendas_registradas }}</p>
+<p><b>Transações conciliadas:</b> {{ total_transacoes_conciliadas }}</p>
+
+<p><b>Quantidade efetivamente conciliada:</b> {{ quantidade_conciliada }}</p>
+<p><b>Valor efetivamente conciliado:</b> {{ valor_conciliado }}</p>
+<p><b>Preço médio conciliado:</b> {{ preco_medio_conciliado }}</p>
+
+<h4>Interpretação</h4>
+
+<p>
+Os resultados acima representam os registros informados pelos participantes.
+Antes da conciliação automática, podem existir diferenças entre compras e vendas registradas.
+A conferência Compradores × Vendedores indica se os registros dos compradores coincidem com os registros dos vendedores.
+</p>
+
+{{ next_button }}
+
+{{ endblock }}

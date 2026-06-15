@@ -1,0 +1,326 @@
+{{ block title }}Relatório Final{{ endblock }}
+
+{{ block content }}
+
+<h2>Relatório Final do Jogo de Mercado</h2>
+
+<h3>Equilíbrio Teórico e Resultado Observado</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>Rodada</th>
+        <th>Cenário</th>
+        <th>Preço de equilíbrio</th>
+        <th>Quantidade de equilíbrio</th>
+        <th>Preço real observado</th>
+        <th>Quantidade real observada</th>
+        <th>Valor real observado</th>
+    </tr>
+
+    {{ for linha in linhas }}
+    <tr>
+        <td>{{ linha.rodada }}</td>
+        <td>{{ linha.cenario }}</td>
+        <td>{{ linha.preco_equilibrio }}</td>
+        <td>{{ linha.quantidade_equilibrio }}</td>
+        <td>{{ linha.preco_observado }}</td>
+        <td>{{ linha.quantidade_observada }}</td>
+        <td>{{ linha.valor_observado }}</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<hr>
+
+<h3>Gráfico 1 — Evolução do Preço Observado</h3>
+
+{{ for linha in linhas }}
+<p>
+<b>Rodada {{ linha.rodada }}:</b> {{ linha.preco_observado }}
+</p>
+<div style="background-color:#e9ecef; width:100%; height:24px; margin-bottom:8px;">
+    <div style="background-color:#0d6efd; width:{{ linha.preco_observado }}%; height:24px;"></div>
+</div>
+{{ endfor }}
+
+<hr>
+
+<h3>Gráfico 2 — Evolução da Quantidade Observada</h3>
+
+{{ for linha in linhas }}
+<p>
+<b>Rodada {{ linha.rodada }}:</b> {{ linha.quantidade_observada }}
+</p>
+<div style="background-color:#e9ecef; width:100%; height:24px; margin-bottom:8px;">
+    <div style="background-color:#198754; width:{{ linha.quantidade_observada }}%; height:24px;"></div>
+</div>
+{{ endfor }}
+
+<hr>
+
+<h3>Demanda Potencial por Rodada</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>Rodada</th>
+        <th>Preço máximo</th>
+        <th>Quantidade demandada acumulada</th>
+    </tr>
+
+    {{ for item in tabela_demanda }}
+    <tr>
+        <td>{{ item.rodada }}</td>
+        <td>{{ item.preco }}</td>
+        <td>{{ item.quantidade_acumulada }}</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<hr>
+
+<h3>Oferta Potencial por Rodada</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>Rodada</th>
+        <th>Preço mínimo</th>
+        <th>Quantidade ofertada acumulada</th>
+    </tr>
+
+    {{ for item in tabela_oferta }}
+    <tr>
+        <td>{{ item.rodada }}</td>
+        <td>{{ item.preco }}</td>
+        <td>{{ item.quantidade_acumulada }}</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<hr>
+
+<h3>Dados para Construção da Curva de Demanda</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>Rodada</th>
+        <th>Preço máximo</th>
+        <th>Quantidade demandada acumulada</th>
+    </tr>
+
+    {{ for item in tabela_demanda }}
+    <tr>
+        <td>{{ item.rodada }}</td>
+        <td>{{ item.preco }}</td>
+        <td>{{ item.quantidade_acumulada }}</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<hr>
+
+<h3>Dados para Construção da Curva de Oferta</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>Rodada</th>
+        <th>Preço mínimo</th>
+        <th>Quantidade ofertada acumulada</th>
+    </tr>
+
+    {{ for item in tabela_oferta }}
+    <tr>
+        <td>{{ item.rodada }}</td>
+        <td>{{ item.preco }}</td>
+        <td>{{ item.quantidade_acumulada }}</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<hr>
+
+<h3>Gráfico da Curva de Demanda Potencial</h3>
+
+<p>
+A curva de demanda mostra a quantidade acumulada que os compradores estariam dispostos a adquirir
+em diferentes níveis de preço máximo.
+</p>
+
+{{ for item in tabela_demanda }}
+<p>
+<b>Rodada {{ item.rodada }}</b> |
+Preço: {{ item.preco }} |
+Quantidade acumulada: {{ item.quantidade_acumulada }}
+</p>
+
+<div style="background-color:#e9ecef; width:100%; height:24px; margin-bottom:8px;">
+    <div style="background-color:#0d6efd; width:{{ item.quantidade_acumulada }}%; height:24px;"></div>
+</div>
+{{ endfor }}
+
+<hr>
+
+<h3>Gráfico da Curva de Oferta Potencial</h3>
+
+<p>
+A curva de oferta mostra a quantidade acumulada que os vendedores estariam dispostos a ofertar
+em diferentes níveis de preço mínimo.
+</p>
+
+{{ for item in tabela_oferta }}
+<p>
+<b>Rodada {{ item.rodada }}</b> |
+Preço: {{ item.preco }} |
+Quantidade acumulada: {{ item.quantidade_acumulada }}
+</p>
+
+<div style="background-color:#e9ecef; width:100%; height:24px; margin-bottom:8px;">
+    <div style="background-color:#198754; width:{{ item.quantidade_acumulada }}%; height:24px;"></div>
+</div>
+{{ endfor }}
+
+<hr>
+
+<h3>Curvas de Oferta e Demanda por Rodada</h3>
+
+<p>
+As tabelas abaixo representam, em cada rodada, a demanda potencial acumulada e a oferta potencial acumulada.
+</p>
+
+{{ for curva in curvas_por_rodada }}
+
+<h4>Rodada {{ curva.rodada }} — {{ curva.cenario }}</h4>
+
+<p>
+<b>Preço de equilíbrio teórico:</b> {{ curva.preco_equilibrio }} |
+<b>Quantidade de equilíbrio teórica:</b> {{ curva.quantidade_equilibrio }}
+</p>
+
+<h5>Representação visual do equilíbrio</h5>
+
+<p><b>Quantidade de equilíbrio</b></p>
+<div style="background-color:#e9ecef; width:100%; height:24px; margin-bottom:8px;">
+    <div style="background-color:#0d6efd; width:{{ curva.quantidade_equilibrio }}%; height:24px;"></div>
+</div>
+
+<p><b>Preço de equilíbrio</b></p>
+<div style="background-color:#e9ecef; width:100%; height:24px; margin-bottom:8px;">
+    <div style="background-color:#198754; width:{{ curva.preco_equilibrio }}%; height:24px;"></div>
+</div>
+
+<div style="display: flex; gap: 40px; align-items: flex-start;">
+
+    <div style="width: 50%;">
+        <h5>Demanda</h5>
+
+        <table class="table table-sm table-striped">
+            <tr>
+                <th>Quantidade acumulada</th>
+                <th>Preço máximo</th>
+            </tr>
+
+            {{ for d in curva.demanda }}
+            <tr>
+                <td>{{ d.quantidade_acumulada }}</td>
+                <td>{{ d.preco }}</td>
+            </tr>
+            {{ endfor }}
+        </table>
+    </div>
+
+    <div style="width: 50%;">
+        <h5>Oferta</h5>
+
+        <table class="table table-sm table-striped">
+            <tr>
+                <th>Quantidade acumulada</th>
+                <th>Preço mínimo</th>
+            </tr>
+
+            {{ for o in curva.oferta }}
+            <tr>
+                <td>{{ o.quantidade_acumulada }}</td>
+                <td>{{ o.preco }}</td>
+            </tr>
+            {{ endfor }}
+        </table>
+    </div>
+
+</div>
+
+<hr>
+
+{{ endfor }}
+
+<h3>Ranking dos Compradores</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>Classificação</th>
+        <th>Participante</th>
+        <th>Classe</th>
+        <th>Pontuação</th>
+    </tr>
+
+    {{ for comprador in ranking_compradores }}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ comprador.participante }}</td>
+        <td>{{ comprador.classe }}</td>
+        <td>{{ comprador.pontuacao }}</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<h4>Gráfico 3 — Pontuação dos Compradores</h4>
+
+{{ for comprador in ranking_compradores }}
+<p>
+<b>{{ comprador.participante }}</b> — {{ comprador.pontuacao }}
+</p>
+<div style="background-color:#e9ecef; width:100%; height:22px; margin-bottom:8px;">
+    <div style="background-color:#6610f2; width:{{ comprador.pontuacao }}%; height:22px;"></div>
+</div>
+{{ endfor }}
+
+<hr>
+
+<h3>Ranking dos Vendedores</h3>
+
+<table class="table table-striped">
+    <tr>
+        <th>Classificação</th>
+        <th>Participante</th>
+        <th>Tipo</th>
+        <th>Pontuação</th>
+    </tr>
+
+    {{ for vendedor in ranking_vendedores }}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ vendedor.participante }}</td>
+        <td>{{ vendedor.tipo }}</td>
+        <td>{{ vendedor.pontuacao }}</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<h4>Gráfico 4 — Pontuação dos Vendedores</h4>
+
+{{ for vendedor in ranking_vendedores }}
+<p>
+<b>{{ vendedor.participante }}</b> — {{ vendedor.pontuacao }}
+</p>
+<div style="background-color:#e9ecef; width:100%; height:22px; margin-bottom:8px;">
+    <div style="background-color:#dc3545; width:{{ vendedor.pontuacao }}%; height:22px;"></div>
+</div>
+{{ endfor }}
+
+<h4>Interpretação</h4>
+
+<p>
+A pontuação dos compradores corresponde ao excedente do consumidor acumulado.
+A pontuação dos vendedores corresponde ao lucro acumulado.
+Os gráficos permitem visualizar a evolução dos preços, das quantidades e do desempenho dos participantes.
+</p>
+
+{{ endblock }}

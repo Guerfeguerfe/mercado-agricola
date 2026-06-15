@@ -1,0 +1,35 @@
+{{ block title }}
+Mercado Agropecuário - Rodada {{ rodada }}
+{{ endblock }}
+
+{{ block content }}
+
+<h3>Cenário da Rodada</h3>
+<p><b>{{ cenario }}</b></p>
+<hr>
+
+<h2>Seu papel no mercado</h2>
+
+<p><b>Papel:</b> {{ papel }}</p>
+
+<p><b>Classe:</b> {{ classe }}</p>
+
+<p><b>Tipo de produtor:</b> {{ tipo_produtor }}</p>
+
+<h3>Informações da rodada</h3>
+
+<p><b>Orçamento:</b> {{ orcamento }}</p>
+
+<p><b>Preço máximo:</b> {{ preco_maximo }}</p>
+
+<p><b>Necessidade mínima:</b> {{ necessidade }}</p>
+
+<p><b>Estoque:</b> {{ estoque }}</p>
+
+<p><b>Custo unitário:</b> {{ custo_unitario }}</p>
+
+<p><b>Preço mínimo:</b> {{ preco_minimo }}</p>
+
+{{ next_button }}
+
+{{ endblock }}

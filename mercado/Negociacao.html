@@ -1,0 +1,78 @@
+{{ block title }}
+Rodada {{ player.round_number }} - Negociação
+{{ endblock }}
+
+{{ block content }}
+
+<h2>Registro da Negociação</h2>
+
+<p><b>Papel:</b> {{ player.papel }}</p>
+
+{{ if player.papel == 'Comprador' }}
+
+<p>Você é comprador. Registre até três compras realizadas na rodada.</p>
+
+<ul>
+    <li><b>Orçamento disponível:</b> {{ player.orcamento }}</li>
+    <li><b>Preço máximo aceitável:</b> {{ player.preco_maximo }}</li>
+    <li><b>Necessidade mínima:</b> {{ player.necessidade }}</li>
+</ul>
+
+{{ else }}
+
+<p>Você é vendedor. Registre até três vendas realizadas na rodada.</p>
+
+<ul>
+    <li><b>Estoque disponível:</b> {{ player.estoque }}</li>
+    <li><b>Custo unitário:</b> {{ player.custo_unitario }}</li>
+    <li><b>Preço mínimo aceitável:</b> {{ player.preco_minimo }}</li>
+</ul>
+
+{{ endif }}
+
+<hr>
+
+<h4>Negociação 1</h4>
+
+<label>Com quem negociou?</label>
+<select name="contraparte_1" class="form-control">
+    <option value="">Sem negociação</option>
+    {{ for c in lista_contrapartes }}
+        <option value="{{ c }}">{{ c }}</option>
+    {{ endfor }}
+</select>
+
+{{ form.quantidade_1 }}
+{{ form.preco_1 }}
+
+<h4>Negociação 2</h4>
+
+<label>Com quem negociou?</label>
+<select name="contraparte_2" class="form-control">
+    <option value="">Sem negociação</option>
+    {{ for c in lista_contrapartes }}
+        <option value="{{ c }}">{{ c }}</option>
+    {{ endfor }}
+</select>
+
+{{ form.quantidade_2 }}
+{{ form.preco_2 }}
+
+<h4>Negociação 3</h4>
+
+<label>Com quem negociou?</label>
+<select name="contraparte_3" class="form-control">
+    <option value="">Sem negociação</option>
+    {{ for c in lista_contrapartes }}
+        <option value="{{ c }}">{{ c }}</option>
+    {{ endfor }}
+</select>
+
+{{ form.quantidade_3 }}
+{{ form.preco_3 }}
+
+<br>
+
+{{ next_button }}
+
+{{ endblock }}
