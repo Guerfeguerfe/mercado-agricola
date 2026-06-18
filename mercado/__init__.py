@@ -70,15 +70,15 @@ def creating_session(subsession):
     for p in subsession.get_players():
         idp = p.id_in_subsession
 
-        if idp <= 14:
+        if idp <= 10:
             p.papel = 'Comprador'
 
-            if idp <= 4:
+            if idp <= 3:
                 p.classe = 'Classe A'
                 p.orcamento = cu(120)
                 p.preco_maximo = cu(18)
                 p.necessidade = 4
-            elif idp <= 9:
+            elif idp <= 7:
                 p.classe = 'Classe B'
                 p.orcamento = cu(90)
                 p.preco_maximo = cu(14)
@@ -92,7 +92,7 @@ def creating_session(subsession):
         else:
             p.papel = 'Vendedor'
 
-            if idp <= 17:
+            if idp <= 15:
                 p.tipo_produtor = 'Tipo I - eficiente'
                 p.estoque = 8
                 p.custo_unitario = cu(5)
